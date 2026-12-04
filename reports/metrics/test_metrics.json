@@ -1,0 +1,104 @@
+{
+  "split": "test",
+  "rows": 43550,
+  "frauds": 1600,
+  "fraud_rate": 0.03673938002296211,
+  "thresholds": {
+    "block": 2.56951410214785e-05,
+    "review": 9.893364703556673e-06,
+    "review_rule": "review_band_share"
+  },
+  "models": {
+    "lightgbm": {
+      "pr_auc": 0.9999992197253433,
+      "roc_auc": 0.9999999702026221,
+      "recall_at_precision_0.90": 1.0,
+      "at_threshold": {
+        "threshold": 2.56951410214785e-05,
+        "tp": 1600,
+        "fp": 235,
+        "fn": 0,
+        "tn": 41715,
+        "precision": 0.8719346049046321,
+        "recall": 1.0,
+        "f1": 0.9315866084425036,
+        "missed_fraud_amount": 0.0,
+        "false_alarm_cost": 117500,
+        "total_cost": 117500.0,
+        "flag_rate": 0.04213547646383467
+      },
+      "at_review_threshold": {
+        "threshold": 9.893364703556673e-06,
+        "tp": 1600,
+        "fp": 462,
+        "fn": 0,
+        "tn": 41488,
+        "precision": 0.7759456838021338,
+        "recall": 1.0,
+        "f1": 0.8738394320043692,
+        "missed_fraud_amount": 0.0,
+        "false_alarm_cost": 231000,
+        "total_cost": 231000.0,
+        "flag_rate": 0.04734787600459242
+      }
+    },
+    "rule_heuristic": {
+      "pr_auc": 0.07187602520613715,
+      "roc_auc": 0.6978523539928486,
+      "recall_at_precision_0.90": 0.0,
+      "at_threshold": {
+        "threshold": 1.0,
+        "tp": 1014,
+        "fp": 9986,
+        "fn": 586,
+        "tn": 31964,
+        "precision": 0.09218181818181818,
+        "recall": 0.63375,
+        "f1": 0.16095238095238096,
+        "missed_fraud_amount": 544645744.24,
+        "false_alarm_cost": 4993000,
+        "total_cost": 549638744.24,
+        "flag_rate": 0.2525832376578645
+      }
+    },
+    "rule_isFlaggedFraud": {
+      "pr_auc": 0.0415556831228473,
+      "roc_auc": 0.5025,
+      "recall_at_precision_0.90": 0.005,
+      "at_threshold": {
+        "threshold": 1.0,
+        "tp": 8,
+        "fp": 0,
+        "fn": 1592,
+        "tn": 41950,
+        "precision": 1.0,
+        "recall": 0.005,
+        "f1": 0.009950248756218907,
+        "missed_fraud_amount": 2615895708.74,
+        "false_alarm_cost": 0,
+        "total_cost": 2615895708.74,
+        "flag_rate": 0.00018369690011481055
+      }
+    }
+  },
+  "bands": {
+    "APPROVE": {
+      "count": 41488,
+      "share": 0.9526521239954076,
+      "frauds": 0,
+      "fraud_rate": 0.0
+    },
+    "REVIEW": {
+      "count": 227,
+      "share": 0.00521239954075775,
+      "frauds": 0,
+      "fraud_rate": 0.0
+    },
+    "BLOCK": {
+      "count": 1835,
+      "share": 0.04213547646383467,
+      "frauds": 1600,
+      "fraud_rate": 0.8719346049046321
+    }
+  }
+}

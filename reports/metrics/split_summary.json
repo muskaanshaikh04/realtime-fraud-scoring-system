@@ -1,0 +1,88 @@
+{
+  "raw_rows": 6362620,
+  "filtered_rows": 2770409,
+  "keep_types": [
+    "TRANSFER",
+    "CASH_OUT"
+  ],
+  "split_bounds": {
+    "train": [
+      1,
+      500
+    ],
+    "validation": [
+      501,
+      600
+    ],
+    "test": [
+      601,
+      743
+    ]
+  },
+  "sample_frac": 1.0,
+  "frauds_outside_keep_types": 0,
+  "splits": [
+    {
+      "split": "train",
+      "step_min": 1,
+      "step_max": 500,
+      "day_min": 0.0,
+      "day_max": 20.8,
+      "rows": 2645779,
+      "frauds": 5561,
+      "fraud_rate_pct": 0.2102
+    },
+    {
+      "split": "validation",
+      "step_min": 501,
+      "step_max": 600,
+      "day_min": 20.9,
+      "day_max": 25.0,
+      "rows": 81080,
+      "frauds": 1052,
+      "fraud_rate_pct": 1.2975
+    },
+    {
+      "split": "test",
+      "step_min": 601,
+      "step_max": 743,
+      "day_min": 25.0,
+      "day_max": 31.0,
+      "rows": 43550,
+      "frauds": 1600,
+      "fraud_rate_pct": 3.6739
+    }
+  ],
+  "fraud_by_type_before_filter": [
+    {
+      "type": "CASH_OUT",
+      "rows": 2237500,
+      "frauds": 4116,
+      "fraud_rate_pct": 0.184
+    },
+    {
+      "type": "TRANSFER",
+      "rows": 532909,
+      "frauds": 4097,
+      "fraud_rate_pct": 0.7688
+    },
+    {
+      "type": "CASH_IN",
+      "rows": 1399284,
+      "frauds": 0,
+      "fraud_rate_pct": 0.0
+    },
+    {
+      "type": "DEBIT",
+      "rows": 41432,
+      "frauds": 0,
+      "fraud_rate_pct": 0.0
+    },
+    {
+      "type": "PAYMENT",
+      "rows": 2151495,
+      "frauds": 0,
+      "fraud_rate_pct": 0.0
+    }
+  ]
+}

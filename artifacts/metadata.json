@@ -1,0 +1,117 @@
+{
+  "model_version": "lgbm-v1",
+  "model_name": "lightgbm",
+  "trained_at": "2026-12-01T18:32:50+00:00",
+  "raw_input_columns": [
+    "step",
+    "type",
+    "amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest"
+  ],
+  "features": {
+    "categorical": [
+      "type"
+    ],
+    "numeric": [
+      "amount",
+      "log_amount",
+      "hour_of_day",
+      "errorBalanceOrig",
+      "errorBalanceDest",
+      "orig_emptied",
+      "oldbalanceOrg",
+      "newbalanceOrig",
+      "oldbalanceDest",
+      "newbalanceDest"
+    ]
+  },
+  "excluded_columns": [
+    "isFlaggedFraud",
+    "nameOrig",
+    "nameDest"
+  ],
+  "model_params": {
+    "min_child_weight": 1.0,
+    "reg_lambda": 1.0,
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_child_samples": 50
+  },
+  "scale_pos_weight": 474.7739615177126,
+  "thresholds": {
+    "block": 2.56951410214785e-05,
+    "review": 9.893364703556673e-06,
+    "review_rule": "review_band_share"
+  },
+  "decision_rule": "score < review -> APPROVE; review <= score < block -> REVIEW; score >= block -> BLOCK",
+  "fallback_rule": {
+    "name": "rule_heuristic",
+    "amount_threshold": 200000,
+    "description": "oldbalanceOrg > 0 AND newbalanceOrig == 0 AND amount > X -> REVIEW"
+  },
+  "split_bounds": {
+    "train": [
+      1,
+      500
+    ],
+    "validation": [
+      501,
+      600
+    ],
+    "test": [
+      601,
+      743
+    ]
+  },
+  "train_rows": 2645779,
+  "train_frauds": 5561,
+  "training_ranges": {
+    "amount": {
+      "min": 0.0,
+      "max": 92445516.64
+    },
+    "oldbalanceOrg": {
+      "min": 0.0,
+      "max": 59585040.37
+    },
+    "newbalanceOrig": {
+      "min": 0.0,
+      "max": 49585040.37
+    },
+    "oldbalanceDest": {
+      "min": 0.0,
+      "max": 356015889.35
+    },
+    "newbalanceDest": {
+      "min": 0.0,
+      "max": 356179278.92
+    }
+  },
+  "validation_metrics": {
+    "pr_auc": 0.9997077575050626,
+    "roc_auc": 0.9999944529870819,
+    "precision_at_block": 0.6925608953258723,
+    "recall_at_block": 1.0,
+    "total_cost_at_block": 233500.0
+  },
+  "test_metrics": {
+    "pr_auc": 0.9999992197253433,
+    "roc_auc": 0.9999999702026221,
+    "precision_at_block": 0.8719346049046321,
+    "recall_at_block": 1.0,
+    "total_cost_at_block": 117500.0
+  },
+  "library_versions": {
+    "python": "3.12.4",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "seed": 42
+}

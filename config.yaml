@@ -1,0 +1,100 @@
+# Central configuration for the Real-Time Fraud Scoring System.
+# Every script reads from here so that no magic numbers are hard-coded in code.
+
+seed: 42
+
+paths:
+  raw_csv: data/raw/PS_20174392719_1491204439457_log.csv
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+  model_file: artifacts/fraud_pipeline.joblib
+  metadata_file: artifacts/metadata.json
+  baseline_stats_file: artifacts/baseline_stats.json
+  metrics_dir: reports/metrics
+  figures_dir: reports/figures
+
+data:
+  # Fraud only occurs in these two transaction types in PaySim (verified in the pipeline output).
+  keep_types: [TRANSFER, CASH_OUT]
+  # Optional down-sampling of LEGITIMATE rows in the TRAIN split only (1.0 = use everything).
+  # Validation and test are never sampled.
+  sample_frac: 1.0
+
+# Time-based split on `step` (1 step = 1 hour). Inclusive boundaries. No shuffling.
+split:
+  train: [1, 500]        # ~ days 1-21
+  validation: [501, 600] # ~ days 21-25
+  test: [601, 743]       # ~ days 25-31
+
+features:
+  categorical: [type]
+  numeric:
+    - amount
+    - log_amount
+    - hour_of_day
+    - errorBalanceOrig
+    - errorBalanceDest
+    - orig_emptied
+    - oldbalanceOrg
+    - newbalanceOrig
+    - oldbalanceDest
+    - newbalanceDest
+  # Explicitly excluded as features: isFlaggedFraud (baseline only), nameOrig, nameDest (IDs).
+  excluded: [isFlaggedFraud, nameOrig, nameDest]
+
+baselines:
+  # Rule B: flag if the origin account is emptied AND amount is above this value.
+  # The same rule is the API fallback when the model is unavailable.
+  heuristic_amount_threshold: 200000
+
+model:
+  version: lgbm-v1
+  # Applied to every LightGBM config. With scale_pos_weight ~475, leaves holding only legit rows have
+  # near-zero hessians -> exploding leaf values and unstable training (val PR-AUC swung 0.06-1.0 between
+  # similar configs without these). A minimum hessian per leaf + L2 on leaf values fixes it.
+  lgbm_fixed_params: {min_child_weight: 1.0, reg_lambda: 1.0}
+  lgbm_param_grid:        # light tuning only, evaluated on validation PR-AUC
+    - {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, min_child_samples: 50}
+    - {n_estimators: 300, learning_rate: 0.05, num_leaves: 63, min_child_samples: 100}
+    - {n_estimators: 300, learning_rate: 0.1,  num_leaves: 15, min_child_samples: 50}
+  logreg:
+    C: 1.0
+    max_iter: 1000
+
+cost:
+  # Missed fraud costs the transaction amount; a false alarm costs a fixed review/friction cost.
+  review_cost: 500
+  currency: INR
+
+thresholds:
+  # BLOCK = threshold minimising total cost on validation.
+  # REVIEW = highest threshold reaching this validation recall, if it is below BLOCK.
+  review_target_recall: 0.98
+  # If BLOCK alone already reaches that recall, REVIEW instead sends the next X share of traffic
+  # (ranked just below BLOCK) to human review - an analyst-capacity rule.
+  review_band_share: 0.005
+  precision_target: 0.90   # for "recall at precision >= X" metric
+
+serving:
+  model_path_env: MODEL_PATH
+  latency_slo_ms: 100
+  slo_percentile: 95
+
+benchmark:
+  url: http://127.0.0.1:8000
+  n_requests: 1000
+  n_warmup: 20
+  workers: 10
+
+drift:
+  n_bins: 10
+  ks_sample_size: 5000
+  epsilon: 1.0e-6
+  psi_moderate: 0.1
+  psi_significant: 0.25
+  p_value_alpha: 0.05
+  block_share_alert_factor: 2.0   # alert if BLOCK share doubles or halves vs validation
+  recall_drop_alert: 0.05         # alert if recall@BLOCK drops > 5 points (delayed labels)
+  synthetic:
+    amount_multiplier: 1.3
+    transfer_share: 0.6   # target share of TRANSFER after the synthetic mix shift

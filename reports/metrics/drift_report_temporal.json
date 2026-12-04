@@ -1,0 +1,170 @@
+{
+  "scenario": "temporal",
+  "rows": 43550,
+  "thresholds": {
+    "psi_moderate": 0.1,
+    "psi_significant": 0.25,
+    "p_value_alpha": 0.05
+  },
+  "numeric": [
+    {
+      "feature": "amount",
+      "psi": 0.0002852976462354084,
+      "psi_status": "stable",
+      "ks_stat": 0.016199999999999992,
+      "ks_pvalue": 0.5280052696004953,
+      "ks_drift": false,
+      "train_mean": 317957.89667326334,
+      "current_mean": 330031.7317653272
+    },
+    {
+      "feature": "log_amount",
+      "psi": 0.0002852976462354084,
+      "psi_status": "stable",
+      "ks_stat": 0.02180000000000004,
+      "ks_pvalue": 0.1856663803254565,
+      "ks_drift": false,
+      "train_mean": 11.929006820172946,
+      "current_mean": 11.921434680586138
+    },
+    {
+      "feature": "hour_of_day",
+      "psi": 0.08670709867285115,
+      "psi_status": "stable",
+      "ks_stat": 0.07419999999999993,
+      "ks_pvalue": 2.1671494452557425e-12,
+      "ks_drift": true,
+      "train_mean": 15.289534764619418,
+      "current_mean": 15.134810562571756
+    },
+    {
+      "feature": "errorBalanceOrig",
+      "psi": 0.02318342934544429,
+      "psi_status": "stable",
+      "ks_stat": 0.048,
+      "ks_pvalue": 1.9794086446833708e-05,
+      "ks_drift": true,
+      "train_mean": 287747.7613889898,
+      "current_mean": 241103.75734328356
+    },
+    {
+      "feature": "errorBalanceDest",
+      "psi": 0.052170289035074785,
+      "psi_status": "stable",
+      "ks_stat": 0.067,
+      "ks_pvalue": 3.523393849017098e-10,
+      "ks_drift": true,
+      "train_mean": -30733.417547811066,
+      "current_mean": 29620.69922296212
+    },
+    {
+      "feature": "orig_emptied",
+      "psi": 0.0,
+      "psi_status": "stable",
+      "ks_stat": 0.017600000000000005,
+      "ks_pvalue": 0.42096355203665886,
+      "ks_drift": false,
+      "train_mean": 0.9017015404536811,
+      "current_mean": 0.8865442020665901
+    },
+    {
+      "feature": "oldbalanceOrg",
+      "psi": 0.0591129827894013,
+      "psi_status": "stable",
+      "ks_stat": 0.13060000000000005,
+      "ks_pvalue": 1.4499001024385443e-37,
+      "ks_drift": true,
+      "train_mean": 46074.21580177331,
+      "current_mean": 119155.77052009184
+    },
+    {
+      "feature": "newbalanceOrig",
+      "psi": 0.002430593690017207,
+      "psi_status": "stable",
+      "ks_stat": 0.016199999999999992,
+      "ks_pvalue": 0.5280052696004953,
+      "ks_drift": false,
+      "train_mean": 15864.080517499759,
+      "current_mean": 30227.796098048224
+    },
+    {
+      "feature": "oldbalanceDest",
+      "psi": 0.028296322223249463,
+      "psi_status": "stable",
+      "ks_stat": 0.07239999999999999,
+      "ks_pvalue": 8.125855739907706e-12,
+      "ks_drift": true,
+      "train_mean": 1698817.7633276286,
+      "current_mean": 1708742.7241740527
+    },
+    {
+      "feature": "newbalanceDest",
+      "psi": 0.02173588921186755,
+      "psi_status": "stable",
+      "ks_stat": 0.07319999999999999,
+      "ks_pvalue": 4.5343303032802904e-12,
+      "ks_drift": true,
+      "train_mean": 2047509.0775487032,
+      "current_mean": 2009153.7567164178
+    }
+  ],
+  "categorical": {
+    "feature": "type",
+    "categories": [
+      "CASH_OUT",
+      "TRANSFER"
+    ],
+    "train_share": [
+      0.8092444607051458,
+      0.19075553929485417
+    ],
+    "current_share": [
+      0.7675086107921929,
+      0.23249138920780713
+    ],
+    "chi2_stat": 491.4165625743363,
+    "chi2_pvalue": 7.00785547693248e-109,
+    "chi2_drift": true,
+    "psi": 0.010467844831395874,
+    "psi_status": "stable"
+  },
+  "prediction": {
+    "psi": 0.007157490973222159,
+    "psi_status": "stable",
+    "train_mean_score": 0.002114206109174885,
+    "current_mean_score": 0.03672957702493038,
+    "decision_share": {
+      "APPROVE": 0.9526521239954076,
+      "REVIEW": 0.00521239954075775,
+      "BLOCK": 0.04213547646383467
+    },
+    "reference_decision_share": {
+      "APPROVE": 0.976258016773557,
+      "REVIEW": 0.005007400098667982,
+      "BLOCK": 0.018734583127775036
+    },
+    "block_share_ratio": 2.2490746752387856,
+    "block_share_alert": true
+  },
+  "performance": {
+    "pr_auc": 0.9999992197253433,
+    "recall_at_block": 1.0,
+    "precision_at_block": 0.8719346049046321,
+    "recall_review_or_block": 1.0,
+    "missed_frauds": 0,
+    "reference_recall_at_block": 1.0,
+    "reference_precision_at_block": 0.6925608953258723
+  },
+  "label": {
+    "train_fraud_rate": 0.0021018384377531154,
+    "current_fraud_rate": 0.03673938002296211
+  },
+  "summary": {
+    "n_features_significant": 0,
+    "n_features_moderate": 0,
+    "n_features_ks_drift": 6
+  },
+  "alerts": [
+    "BLOCK share x2.25 vs validation (1.87% -> 4.21%)"
+  ]
+}

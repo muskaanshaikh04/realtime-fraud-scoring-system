@@ -1,0 +1,128 @@
+[
+  {
+    "case": "Missing field (`amount`)",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "amount: Field required",
+    "pass": true
+  },
+  {
+    "case": "Missing value (`oldbalanceDest = null`)",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "oldbalanceDest: Input should be a valid number",
+    "pass": true
+  },
+  {
+    "case": "`amount = -500`",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "amount: Input should be greater than 0",
+    "pass": true
+  },
+  {
+    "case": "`type = \"PAYMENT\"`",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "type: Input should be 'TRANSFER' or 'CASH_OUT'",
+    "pass": true
+  },
+  {
+    "case": "Unknown type string (`\"BITCOIN\"`)",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "type: Input should be 'TRANSFER' or 'CASH_OUT'",
+    "pass": true
+  },
+  {
+    "case": "String where number expected (`amount = \"lots\"`)",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "amount: Input should be a valid number",
+    "pass": true
+  },
+  {
+    "case": "Numeric string (`amount = \"500\"`, strict mode)",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "amount: Input should be a valid number",
+    "pass": true
+  },
+  {
+    "case": "Extra unexpected field (`isFlaggedFraud`)",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "isFlaggedFraud: Extra inputs are not permitted",
+    "pass": true
+  },
+  {
+    "case": "Malformed JSON body",
+    "expected": "422",
+    "status_code": 422,
+    "observed": "1: JSON decode error",
+    "pass": true
+  },
+  {
+    "case": "`amount = 1e12` (extreme outlier)",
+    "expected": "200, scored, warning `amount_out_of_training_range`",
+    "status_code": 200,
+    "observed": "decision=BLOCK, fallback_used=False, warnings=['amount_out_of_training_range', 'oldbalanceOrg_out_of_training_range']",
+    "pass": true
+  },
+  {
+    "case": "Model raises inside `predict_proba`",
+    "expected": "200, `fallback_used: true`, decision REVIEW",
+    "status_code": 200,
+    "observed": "decision=REVIEW, fallback_used=True, warnings=['model_unavailable_rule_fallback']",
+    "pass": true
+  },
+  {
+    "case": "Model missing at startup",
+    "expected": "200, `fallback_used: true`, decision REVIEW",
+    "status_code": 200,
+    "observed": "decision=REVIEW, fallback_used=True, warnings=['model_unavailable_rule_fallback']",
+    "pass": true
+  },
+  {
+    "case": "`/health` while model missing",
+    "expected": "200, `model_loaded: false`, status degraded",
+    "status_code": 200,
+    "observed": "status=degraded, model_loaded=False, model_version=rule-fallback, uptime_s=0.0",
+    "pass": true
+  },
+  {
+    "case": "`/health` (normal)",
+    "expected": "200, `status, model_loaded, model_version, uptime_s`",
+    "status_code": 200,
+    "observed": "status=ok, model_loaded=True, model_version=lgbm-v1, uptime_s=0.0",
+    "pass": true
+  },
+  {
+    "case": "Valid request",
+    "expected": "200, scored by model",
+    "status_code": 200,
+    "observed": "decision=BLOCK, fallback_used=False, warnings=[]",
+    "pass": true
+  },
+  {
+    "case": "Pipeline: unobserved category (`type = \"PAYMENT\"`, schema bypassed)",
+    "expected": "scored; one-hot encoder ignores the unknown category",
+    "status_code": "-",
+    "observed": "no exception, fraud_score=1",
+    "pass": true
+  },
+  {
+    "case": "Pipeline: missing value (`oldbalanceDest = NaN`, schema bypassed)",
+    "expected": "scored; median imputer fitted on train fills the gap",
+    "status_code": "-",
+    "observed": "no exception, fraud_score=1",
+    "pass": true
+  },
+  {
+    "case": "Pipeline: missing value (`amount = NaN`, schema bypassed)",
+    "expected": "scored; median imputer fitted on train fills the gap",
+    "status_code": "-",
+    "observed": "no exception, fraud_score=3.15e-06",
+    "pass": true
+  }
+]
