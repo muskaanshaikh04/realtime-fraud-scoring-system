@@ -13,6 +13,7 @@ matplotlib==3.11.2
 fastapi==0.165.0
 uvicorn==0.55.0
 pydantic==2.14.4
+opentelemetry-api==1.45.3 
 requests==2.34.2
 httpx==0.29.0
 # Testing

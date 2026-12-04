@@ -123,7 +123,7 @@ python scripts/download_data.py
 python -m src.data_pipeline     # filter + time split -> data/processed/*.parquet, split_summary.md   (~20 s)
 python -m src.train             # baselines, LogReg, LightGBM, thresholds -> artifacts/               (~7 min)
 python -m src.evaluate          # final TEST evaluation, once (refuses to re-run without --force)
-pytest                          # 58 tests
+pytest                          # 58 tests (1 is skipped if the PaySim CSV is not in data/raw/)
 ```
 
 The trained artifacts are committed, so you can also skip straight to serving.
